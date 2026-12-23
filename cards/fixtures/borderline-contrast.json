@@ -1,0 +1,34 @@
+{
+  "template": "birthday-confetti@1",
+  "locale": "pl",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#9ca3af",
+      "accent": "#f2a900"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna",
+    "years": 5,
+    "headline": "Wszystkiego najlepszego, Anna!",
+    "message": "Dużo zdrowia, radości i samych dobrych dni.\nDziękujemy, że jesteś z nami!",
+    "sender": "Zespół Demo Firmy"
+  },
+  "signatures": [
+    {
+      "author": "Tomek",
+      "text": "Sto lat, Aniu! 🎉"
+    },
+    {
+      "author": "Kasia z marketingu",
+      "text": "Spełnienia marzeń i wielu wspaniałych projektów!"
+    },
+    {
+      "author": "Piotr",
+      "text": "Najlepszego! Kawa dziś na mnie ☕"
+    }
+  ],
+  "expires_at": "2027-09-23T07:00:00+02:00"
+}

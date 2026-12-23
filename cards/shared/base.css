@@ -1,0 +1,251 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--card-ink);
+  background: linear-gradient(160deg, var(--card-bg-from), var(--card-bg-to));
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--brand-accent-ink);
+  outline-offset: 3px;
+}
+img {
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--card-ink);
+  color: #fff;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, 34rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 6vh, 4rem) 3rem;
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+}
+
+/* Anything sitting directly on the themed background uses a paper chip:
+   readable on light and dark templates alike (WCAG AA). */
+.chip {
+  background: color-mix(in srgb, var(--card-paper) 92%, transparent);
+  color: var(--card-ink);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 700;
+}
+.brand img {
+  max-height: 36px;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+.paper {
+  width: 100%;
+  background: var(--card-paper);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.75rem, 6vw, 3rem);
+}
+
+.banner {
+  width: 100%;
+  background: #fff4d6;
+  color: #5c4400;
+  border-radius: 12px;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 var(--space-4);
+  text-align: center;
+}
+
+/* Forms */
+.field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+  text-align: left;
+}
+.field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.field__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--card-ink-soft);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--space-3);
+}
+@media (max-width: 380px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+.optional {
+  font-weight: 400;
+  color: var(--card-ink-soft);
+}
+input,
+textarea {
+  font: inherit;
+  color: var(--card-ink);
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid color-mix(in srgb, var(--card-ink) 30%, transparent);
+}
+input:focus,
+textarea:focus {
+  border-color: var(--brand-accent-ink);
+  outline: 3px solid color-mix(in srgb, var(--brand-accent-ink) 25%, transparent);
+  outline-offset: 0;
+}
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand-accent-ink);
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+.button:hover {
+  filter: brightness(1.1);
+}
+.button:active {
+  transform: scale(0.98);
+}
+.button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.form-error {
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+.form-success {
+  background: color-mix(in srgb, var(--brand-accent) 12%, var(--card-paper));
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.motif {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.section-title.chip {
+  margin-inline: auto;
+}
+
+h1,
+h2,
+.section-title {
+  font-weight: 600;
+}
+.kicker {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-primary-ink);
+}
+.illustration {
+  display: block;
+  margin: 0 auto var(--space-4);
+  width: 132px;
+  height: auto;
+}

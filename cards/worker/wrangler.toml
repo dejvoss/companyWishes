@@ -1,0 +1,38 @@
+# Cloudflare Worker for card pages. No secrets here:
+#   production: `wrangler secret put WORKER_SHARED_SECRET`
+#   local:      worker/.dev.vars (see .dev.vars.example)
+name = "ofnn-wishes-cards"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+run_worker_first = true
+
+# Empty API_ORIGIN → the Worker serves fixtures (npm run dev, e2e tests).
+# Local Django: npm run dev -- --var API_ORIGIN:http://localhost:8000
+[vars]
+API_ORIGIN = ""
+PANEL_ORIGIN = "http://localhost:8000"
+DEV = "0"
+
+[env.production]
+# app.xn--yczenia-vwb.com.pl also matches the wildcard; the Worker passes it through (PANEL_HOST).
+routes = [{ pattern = "*.xn--yczenia-vwb.com.pl/*", zone_name = "xn--yczenia-vwb.com.pl" }]
+
+[env.production.vars]
+API_ORIGIN = "https://app.xn--yczenia-vwb.com.pl"
+PANEL_ORIGIN = "https://app.xn--yczenia-vwb.com.pl"
+PANEL_HOST = "app.xn--yczenia-vwb.com.pl"
+DEV = "0"
+
+# Create once: npx wrangler kv namespace create CARD_TEMPLATES --env production
+# (same for ALIASES) and paste the ids. See docs/deploy.md.
+[[env.production.kv_namespaces]]
+binding = "CARD_TEMPLATES"
+id = "REPLACE_WITH_CARD_TEMPLATES_KV_ID"
+
+[[env.production.kv_namespaces]]
+binding = "ALIASES"
+id = "REPLACE_WITH_ALIASES_KV_ID"

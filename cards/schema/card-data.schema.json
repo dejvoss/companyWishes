@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xn--yczenia-vwb.com.pl/schema/card-data.json",
+  "title": "Card data (GET /api/r/{token}, /api/preview/{token})",
+  "description": "Contract between the Django API and the card frontend. Validated by backend tests and by fixtures.",
+  "type": "object",
+  "required": ["template", "locale", "company", "recipient", "expires_at"],
+  "additionalProperties": false,
+  "properties": {
+    "template": { "$ref": "#/$defs/templateRef" },
+    "locale": { "$ref": "#/$defs/locale" },
+    "preview": { "type": "boolean" },
+    "company": { "$ref": "#/$defs/company" },
+    "recipient": {
+      "type": "object",
+      "required": ["first_name", "headline", "message", "sender"],
+      "additionalProperties": false,
+      "properties": {
+        "first_name": { "type": "string", "maxLength": 100 },
+        "years": { "type": ["integer", "null"], "minimum": 0 },
+        "headline": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "sender": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "signatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["author", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "author": { "type": "string", "maxLength": 80 },
+          "text": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "gift": {
+      "type": "object",
+      "required": ["deadline", "is_open", "selected", "options"],
+      "additionalProperties": false,
+      "properties": {
+        "deadline": { "type": ["string", "null"], "format": "date" },
+        "is_open": { "type": "boolean" },
+        "selected": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["option_id", "name", "city", "is_default"],
+              "additionalProperties": false,
+              "properties": {
+                "option_id": { "type": "string" },
+                "name": { "type": "string" },
+                "city": { "type": "string" },
+                "is_default": { "type": "boolean" }
+              }
+            }
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "description", "image_url"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "image_url": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "$defs": {
+    "templateRef": { "type": "string", "pattern": "^[a-z0-9-]+@[1-9][0-9]*$" },
+    "locale": { "enum": ["pl", "en"] },
+    "hexColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "company": {
+      "type": "object",
+      "required": ["name", "logo_url", "colors"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 200 },
+        "logo_url": { "type": ["string", "null"] },
+        "colors": {
+          "type": "object",
+          "required": ["primary", "accent"],
+          "additionalProperties": false,
+          "properties": {
+            "primary": { "$ref": "#/$defs/hexColor" },
+            "accent": { "$ref": "#/$defs/hexColor" }
+          }
+        }
+      }
+    },
+    "expired": {
+      "title": "410 body — branding only, no personal data",
+      "type": "object",
+      "required": ["template", "locale", "company"],
+      "additionalProperties": false,
+      "properties": {
+        "template": { "$ref": "#/$defs/templateRef" },
+        "locale": { "$ref": "#/$defs/locale" },
+        "company": { "$ref": "#/$defs/company" }
+      }
+    },
+    "signContext": {
+      "title": "GET /api/r/{sign_token}/sign",
+      "type": "object",
+      "required": ["template", "locale", "company", "recipient", "signature_count", "can_sign"],
+      "additionalProperties": false,
+      "properties": {
+        "template": { "$ref": "#/$defs/templateRef" },
+        "locale": { "$ref": "#/$defs/locale" },
+        "company": { "$ref": "#/$defs/company" },
+        "recipient": {
+          "type": "object",
+          "required": ["first_name"],
+          "additionalProperties": false,
+          "properties": { "first_name": { "type": "string" } }
+        },
+        "signature_count": { "type": "integer", "minimum": 0 },
+        "can_sign": { "type": "boolean" }
+      }
+    }
+  }
+}

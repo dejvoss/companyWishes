@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**/*.js",
+      "**/*.ts",
+      "**/*.css",
+      "**/*.json",
+      "!!**/dist",
+      "!!**/published",
+      "!!**/node_modules",
+      "!!**/.wrangler",
+      "!!**/worker/src/generated",
+      "!!**/tests/e2e/*-snapshots",
+      "!!**/test-results",
+      "!!**/playwright-report",
+      "!!**/fixtures"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "complexity": { "noImportantStyles": "off" }
+    }
+  },
+  "javascript": { "formatter": { "quoteStyle": "double" } }
+}

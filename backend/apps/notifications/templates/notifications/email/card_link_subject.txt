@@ -1,0 +1,1 @@
+{% autoescape off %}{{ first_name|default:"Cześć" }}, {{ sender }} ma dla Ciebie kartkę{% endautoescape %}

@@ -1,0 +1,14 @@
+{
+  "slug": "jubilee-stars",
+  "version": 1,
+  "occasion": "anniversary",
+  "name": "Jubileusz — gwiazdy",
+  "locales": ["pl", "en"],
+  "features": { "envelope": false, "signatures": true, "gift_picker": false, "actions": [] },
+  "fields": {
+    "first_name": { "required": true },
+    "years": { "required": false },
+    "message": { "required": true, "max_length": 500 }
+  },
+  "brand": { "uses": ["--brand-primary", "--brand-accent", "logo"], "backgrounds": ["#fffdf8"], "min_contrast": "AA" }
+}

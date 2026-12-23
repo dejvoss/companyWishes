@@ -1,0 +1,66 @@
+# Manual production deploy (Gitea: Actions → "Deploy (manual)" → Run workflow).
+# Written for Gitea 1.27 (workflow_dispatch with inputs, artifacts v4). Runs on the self-hosted act_runner, which
+# reaches the server over Tailscale — the server has no public SSH.
+#
+# Repository secrets (Settings → Actions → Secrets):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   — Worker deploy (cards)
+#   DEPLOY_SSH_KEY     — private key of the `deploy` user on the server
+#   DEPLOY_KNOWN_HOSTS — `ssh-keyscan <tailscale-host>` output, pins the host key
+#   DEPLOY_TARGET      — deploy@<server MagicDNS name or 100.x Tailscale IP>
+#   DEPLOY_PORT        — SSH port of the server (optional, default 22)
+# Repository variable (Settings → Actions → Variables, not secret):
+#   DEPLOY_PATH        — checkout directory on the server (optional, default /srv/companyWishes)
+# Gitea has no protected environments: only repository admins/writers should be
+# able to run workflows.
+name: Deploy (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to deploy: cards, backend or both"
+        required: true
+        default: both
+        type: choice
+        options: [cards, backend, both]
+
+jobs:
+  cards:
+    if: inputs.target != 'backend'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cards
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  backend:
+    # After the cards deploy (sync_templates needs the new registry.json); still runs
+    # when only the backend is selected and the cards job is skipped.
+    needs: [cards]
+    if: always() && inputs.target != 'cards' && needs.cards.result != 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH (Tailscale)
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.DEPLOY_TARGET }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+          APP_DIR: ${{ vars.DEPLOY_PATH }}
+          REF: ${{ github.sha }}
+        run: |
+          install -d -m 700 ~/.ssh
+          install -m 600 /dev/null ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -o BatchMode=yes -p "${PORT:-22}" "$TARGET" "cd '${APP_DIR:-/srv/companyWishes}' && backend/deploy/deploy.sh $REF"

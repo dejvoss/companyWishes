@@ -1,0 +1,61 @@
+{% extends "panel/base.html" %}
+{% block title %}{% if object %}Edycja: {{ object.name }}{% else %}Nowa kampania{% endif %}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="{% url 'panel:campaigns' %}">Kampanie</a> /{% if object %} <a href="{% url 'panel:campaign' object.pk %}">{{ object.name }}</a> /{% endif %}</div>
+    <h1>{% if object %}Edycja kampanii{% else %}Nowa kampania{% endif %}</h1>
+  </div>
+</header>
+
+<form method="post" novalidate class="grid grid--sidebar">
+  {% csrf_token %}
+  <div class="card"><div class="card__body form">
+    {% include "panel/components/form_errors.html" %}
+    {% include "panel/components/field.html" with field=form.name %}
+    {% include "panel/campaigns/_template_picker.html" %}
+    <div class="form" hx-post="{% url 'panel:campaign_preview' %}" hx-trigger="input delay:400ms from:#id_headline, input delay:400ms from:#id_message" hx-include="#id_headline, #id_message" hx-target="#campaign-preview" hx-swap="innerHTML">
+      {% include "panel/components/field.html" with field=form.headline %}
+      {% include "panel/components/field.html" with field=form.message %}
+    </div>
+    <div class="form-grid">
+      {% include "panel/components/field.html" with field=form.sender_name %}
+      {% include "panel/components/field.html" with field=form.locale %}
+    </div>
+    {% include "panel/components/field.html" with field=form.is_recurring %}
+
+    <fieldset class="field">
+      <legend>Prezent (opcjonalnie)</legend>
+      <p class="field__help">Pracownik wybierze prezent z katalogu pod kartką i poda adres wysyłki.</p>
+      <div class="form-grid">
+        {% include "panel/components/field.html" with field=form.price_tier %}
+        {% include "panel/components/field.html" with field=form.selection_deadline %}
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">{% if object %}Zapisz zmiany{% else %}Utwórz kampanię{% endif %}</button>
+      <a class="btn btn--ghost" href="{% if object %}{% url 'panel:campaign' object.pk %}{% else %}{% url 'panel:campaigns' %}{% endif %}">Anuluj</a>
+    </div>
+  </div></div>
+
+  <aside class="stack">
+    <section class="card" aria-labelledby="preview-title">
+      <div class="card__header"><h2 id="preview-title">Podgląd</h2><span class="muted small">dla przykładowej osoby</span></div>
+      <div class="card__body" id="campaign-preview" aria-live="polite">
+        {% include "panel/campaigns/_preview.html" %}
+      </div>
+    </section>
+    <section class="card" aria-labelledby="ph-title">
+      <div class="card__header"><h2 id="ph-title">Personalizacja</h2></div>
+      <div class="card__body">
+        <p class="small muted">Wstaw do nagłówka lub treści — zostaną zastąpione danymi odbiorcy:</p>
+        <ul class="placeholder-list">
+          <li><code>{first_name}</code></li><li><code>{years}</code></li><li><code>{position}</code></li><li><code>{department}</code></li>
+        </ul>
+        <p class="small muted">Rok urodzenia nigdy nie jest pokazywany ani zapisywany.</p>
+      </div>
+    </section>
+  </aside>
+</form>
+{% endblock %}

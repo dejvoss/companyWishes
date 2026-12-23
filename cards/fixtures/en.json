@@ -1,0 +1,26 @@
+{
+  "template": "birthday-confetti@1",
+  "locale": "en",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#1f3a5f",
+      "accent": "#e8a33d"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna",
+    "years": 5,
+    "headline": "Happy birthday, Anna!",
+    "message": "Wishing you health, joy and many good days.",
+    "sender": "The Demo team"
+  },
+  "signatures": [
+    {
+      "author": "Tom",
+      "text": "Happy birthday!"
+    }
+  ],
+  "expires_at": "2027-09-23T07:00:00+02:00"
+}

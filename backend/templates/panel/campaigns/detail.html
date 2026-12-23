@@ -1,0 +1,104 @@
+{% extends "panel/base.html" %}
+{% load panel %}
+{% block title %}{{ object.name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="{% url 'panel:campaigns' %}">Kampanie</a> /</div>
+    <h1>{{ object.name }} {% status_badge object %}</h1>
+    <p class="page-header__lead">{{ object.get_occasion_display }} · {{ object.template_version }}{% if object.is_recurring %} · wysyłka automatyczna{% endif %}</p>
+  </div>
+  {% if membership.can_edit %}
+  <div class="page-header__actions">
+    {% if object.is_editable %}
+      <a class="btn btn--secondary" href="{% url 'panel:campaign_edit' object.pk %}">Edytuj</a>
+      {% if not object.is_recurring %}<a class="btn btn--secondary" href="{% url 'panel:campaign_add_recipients' object.pk %}">+ Dodaj odbiorców</a>{% endif %}
+    {% endif %}
+    {% if object.is_live %}
+      <a class="btn btn--secondary" href="{% url 'panel:campaign_links' object.pk %}">Pobierz linki (CSV)</a>
+    {% endif %}
+    {% for target, action in hr_actions %}
+      <form method="post" action="{% url 'panel:campaign_transition' object.pk %}" class="inline-form"{% if action.2 %} data-confirm="{{ action.2 }}"{% endif %}>
+        {% csrf_token %}
+        <input type="hidden" name="target" value="{{ target }}">
+        <button type="submit" class="btn {{ action.1 }}">{{ action.0 }}</button>
+      </form>
+    {% endfor %}
+  </div>
+  {% endif %}
+</header>
+
+<section class="card" aria-label="Etap kampanii">
+  <div class="card__body">
+    <ol class="steps">
+      {% for label, state in steps %}<li class="{{ state }}"{% if state == "is-current" %} aria-current="step"{% endif %}>{{ label }}</li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if next_step or blocked_reason %}
+<div class="alert alert--info section-gap" role="note">
+  <div><strong>Co dalej?</strong> {{ next_step }}{% if blocked_reason %} <span class="strong">{{ blocked_reason }}</span>{% endif %}</div>
+</div>
+{% endif %}
+
+<section class="grid grid--stats section-gap" aria-label="Statystyki">
+  <div class="card stat"><div class="stat__label">Odbiorcy</div><div class="stat__value">{{ stats.recipients }}</div></div>
+  <div class="card stat"><div class="stat__label">Wysłane linki</div><div class="stat__value">{{ stats.issued }}</div></div>
+  <div class="card stat">
+    <div class="stat__label">Otwarte</div>
+    <div class="stat__value">{{ stats.open_rate }}%</div>
+    <progress class="meter" max="100" value="{{ stats.open_rate }}" aria-label="Odsetek otwartych kartek">{{ stats.open_rate }}%</progress>
+    <div class="stat__hint">{{ stats.opened }} z {{ stats.issued }}</div>
+  </div>
+  <div class="card stat"><div class="stat__label">Podpisy zespołu</div><div class="stat__value">{{ stats.signatures }}</div></div>
+  {% if object.has_gifts %}
+  <div class="card stat"><div class="stat__label">Wybrane prezenty</div><div class="stat__value">{{ stats.selections }}</div><div class="stat__hint">termin: {{ object.selection_deadline|date:"j E" }}</div></div>
+  {% endif %}
+</section>
+
+<div class="grid grid--sidebar section-gap">
+  <section class="card" aria-labelledby="recipients-title">
+    <div class="card__header"><h2 id="recipients-title">Odbiorcy</h2></div>
+    {% include "panel/campaigns/_recipients.html" %}
+  </section>
+
+  <aside class="stack">
+    <section class="card" aria-labelledby="preview-title">
+      <div class="card__header">
+        <h2 id="preview-title">Podgląd kartki</h2>
+        <a class="small" href="{{ card_preview_url }}" target="_blank" rel="noopener">Otwórz w nowej karcie ↗</a>
+      </div>
+      <div class="card__body">
+        {% for warning in contrast_warnings %}<div class="alert alert--warning small" role="note">{{ warning }}</div>{% endfor %}
+        <iframe class="card-preview" src="{{ card_preview_url }}" title="Podgląd kartki dla przykładowej osoby"
+                loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+        <p class="field__help">Podgląd z przykładową osobą (Anna, 5 lat stażu). Link ważny 10 minut.</p>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="details-title">
+      <div class="card__header"><h2 id="details-title">Szczegóły</h2></div>
+      <div class="card__body">
+        <dl class="kv">
+          <dt>Szablon</dt><dd>{{ object.template_version }}</dd>
+          <dt>Podpis</dt><dd>{{ object.sender_name|default:company.sender_name|default:company.name }}</dd>
+          <dt>Prezent</dt><dd>{{ object.price_tier|default:"—" }}</dd>
+          {% if object.selection_deadline %}<dt>Termin wyboru</dt><dd>{{ object.selection_deadline|date:"j E Y" }}</dd>{% endif %}
+          <dt>Utworzył(a)</dt><dd>{{ object.created_by|default:"—" }}</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="history-title">
+      <div class="card__header"><h2 id="history-title">Historia</h2></div>
+      <div class="card__body">
+        <ol class="timeline">
+          <li><div><span class="strong">Utworzono</span><div class="muted small">{{ object.created_at|date:"d.m.Y H:i" }}</div></div></li>
+          {% for t in transitions %}
+          <li><div><span class="strong">{{ t.get_to_status_display }}</span><div class="muted small">{{ t.created_at|date:"d.m.Y H:i" }}{% if t.actor %} · {{ t.actor }}{% endif %}</div></div></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

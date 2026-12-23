@@ -1,0 +1,7 @@
+{% extends "notifications/email/_layout.html" %}
+{% block content %}
+<p style="margin:0 0 16px;font-size:20px;font-weight:bold;">Zmieniono adres wysyłki prezentu</p>
+<p style="margin:0 0 16px;">Cześć{% if first_name %} {{ first_name }}{% endif %}, adres wysyłki prezentu od {{ sender }} został właśnie zmieniony.</p>
+<p style="margin:0 0 16px;">Jeśli to Ty — wszystko w porządku. Jeśli nie, popraw adres na swojej kartce i daj znać działowi HR.</p>
+<p style="margin:0 0 8px;"><a href="{{ card_url }}" style="color:{{ company.primary_color }};font-weight:bold;">Otwórz kartkę</a></p>
+{% endblock %}

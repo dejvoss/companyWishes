@@ -1,0 +1,38 @@
+{% extends "panel/base.html" %}
+{% block title %}Podpisy — {{ recipient.display_name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="{% url 'panel:campaigns' %}">Kampanie</a> / <a href="{% url 'panel:campaign' recipient.campaign_id %}">{{ recipient.campaign.name }}</a> /</div>
+    <h1>Życzenia dla: {{ recipient.display_name|default:"(dane usunięte)" }}</h1>
+    <p class="page-header__lead">Wyślij zespołowi link do podpisów — każdy może dopisać kilka słów. Niestosowne wpisy możesz ukryć.</p>
+  </div>
+</header>
+
+{% if sign_url %}
+<section class="card" aria-labelledby="sign-link-title">
+  <div class="card__body">
+    <h2 id="sign-link-title" class="visually-hidden">Link do podpisów</h2>
+    <label for="sign-url" class="strong">Link do podpisów dla zespołu</label>
+    <div class="copy-field section-gap">
+      <input id="sign-url" type="text" value="{{ sign_url }}" readonly>
+      <button type="button" class="btn btn--secondary" data-copy="sign-url">Kopiuj</button>
+    </div>
+    <p class="field__help section-gap">Nie wysyłaj tego linku osobie, dla której jest kartka — to niespodzianka.</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="card" aria-labelledby="signatures-title">
+  <div class="card__header"><h2 id="signatures-title">Podpisy ({{ signatures|length }})</h2></div>
+  <div class="card__body">
+    {% if signatures %}
+    <ul class="signature-list">
+      {% for signature in signatures %}{% include "panel/campaigns/_signature.html" %}{% endfor %}
+    </ul>
+    {% else %}
+      {% include "panel/components/empty.html" with icon="✍️" title="Jeszcze nikt się nie podpisał" text="Udostępnij link zespołowi na Slacku lub Teams." %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

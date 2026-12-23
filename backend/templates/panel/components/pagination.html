@@ -1,0 +1,14 @@
+{% load panel %}
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Stronicowanie">
+  <span>Strona {{ page_obj.number }} z {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} pozycji</span>
+  <span class="pagination__links">
+    {% if page_obj.has_previous %}
+      <a class="btn btn--secondary btn--sm" href="?{% query_transform page=page_obj.previous_page_number %}"{% if htmx_target %} hx-get="?{% query_transform page=page_obj.previous_page_number %}" hx-target="{{ htmx_target }}" hx-swap="outerHTML" hx-push-url="true"{% endif %} rel="prev">← Poprzednia</a>
+    {% endif %}
+    {% if page_obj.has_next %}
+      <a class="btn btn--secondary btn--sm" href="?{% query_transform page=page_obj.next_page_number %}"{% if htmx_target %} hx-get="?{% query_transform page=page_obj.next_page_number %}" hx-target="{{ htmx_target }}" hx-swap="outerHTML" hx-push-url="true"{% endif %} rel="next">Następna →</a>
+    {% endif %}
+  </span>
+</nav>
+{% endif %}

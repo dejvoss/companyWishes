@@ -1,0 +1,53 @@
+{% extends "panel/base.html" %}
+{% block title %}Import pracowników{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="{% url 'panel:employees' %}">Pracownicy</a> /</div>
+    <h1>Import z pliku CSV</h1>
+    <p class="page-header__lead">Osoby są dopasowywane po kolumnie <code>external_id</code> — ponowny import aktualizuje dane zamiast tworzyć duplikaty.</p>
+  </div>
+</header>
+
+<div class="grid grid--sidebar">
+  <div class="card"><div class="card__body">
+    {% if errors %}
+    <div class="alert alert--error" role="alert">
+      <div>
+        <strong>Nic nie zostało zapisane — popraw plik i spróbuj ponownie.</strong>
+        <ul>{% for error in errors|slice:":50" %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% if errors|length > 50 %}<p class="small">…i {{ errors|length|add:"-50" }} kolejnych błędów.</p>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" class="form" novalidate>
+      {% csrf_token %}
+      {% include "panel/components/form_errors.html" %}
+      {% include "panel/components/field.html" with field=form.file %}
+      {% include "panel/components/field.html" with field=form.deactivate_missing %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">Importuj</button>
+        <a class="btn btn--ghost" href="{% url 'panel:employees' %}">Anuluj</a>
+      </div>
+    </form>
+  </div></div>
+
+  <aside class="card" aria-labelledby="format-title">
+    <div class="card__header"><h2 id="format-title">Format pliku</h2></div>
+    <div class="card__body">
+      <dl class="kv">
+        <dt>external_id*</dt><dd>e-mail lub ID z HR</dd>
+        <dt>first_name*</dt><dd>imię</dd>
+        <dt>last_name</dt><dd>nazwisko</dd>
+        <dt>email</dt><dd>na ten adres trafi kartka</dd>
+        <dt>position</dt><dd>stanowisko</dd>
+        <dt>department</dt><dd>dział</dd>
+        <dt>birthday</dt><dd>DD.MM — rok jest pomijany</dd>
+        <dt>hired_on</dt><dd>RRRR-MM-DD</dd>
+      </dl>
+      <p class="small muted">Separator <code>;</code> lub <code>,</code>, kodowanie UTF-8. Działają też polskie nagłówki (imię, nazwisko, dział…). Maks. 5000 wierszy.</p>
+      <a class="btn btn--secondary btn--block" href="{% url 'panel:employee_import_template' %}">Pobierz szablon CSV</a>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "panel/base.html" %}
+{% block title %}{% if object %}{{ object.full_name }}{% else %}Nowy pracownik{% endif %}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="{% url 'panel:employees' %}">Pracownicy</a> /</div>
+    <h1>{% if object %}{{ object.full_name }}{% else %}Nowy pracownik{% endif %}</h1>
+  </div>
+  {% if object %}
+  <div class="page-header__actions">
+    <a class="btn btn--ghost" href="{% url 'panel:employee_delete' object.pk %}">Usuń dane…</a>
+  </div>
+  {% endif %}
+</header>
+
+<div class="card"><div class="card__body">
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {% include "panel/components/form_errors.html" %}
+    <div class="form-grid">
+      {% include "panel/components/field.html" with field=form.first_name %}
+      {% include "panel/components/field.html" with field=form.last_name %}
+    </div>
+    <div class="form-grid">
+      {% include "panel/components/field.html" with field=form.email %}
+      {% include "panel/components/field.html" with field=form.external_id %}
+    </div>
+    <div class="form-grid">
+      {% include "panel/components/field.html" with field=form.position %}
+      {% include "panel/components/field.html" with field=form.department %}
+    </div>
+    <div class="form-grid">
+      {% include "panel/components/field.html" with field=form.birthday %}
+      {% include "panel/components/field.html" with field=form.hired_on %}
+    </div>
+    {% include "panel/components/field.html" with field=form.is_active %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">Zapisz</button>
+      <a class="btn btn--ghost" href="{% url 'panel:employees' %}">Anuluj</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

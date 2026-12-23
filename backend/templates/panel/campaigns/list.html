@@ -1,0 +1,52 @@
+{% extends "panel/base.html" %}
+{% load panel %}
+{% block title %}Kampanie{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Kampanie</h1>
+    <p class="page-header__lead">Każda kampania to jedna okazja: urodziny, jubileusz, święta, podziękowanie.</p>
+  </div>
+  {% if membership.can_edit %}
+  <div class="page-header__actions"><a class="btn btn--primary" href="{% url 'panel:campaign_create' %}">+ Nowa kampania</a></div>
+  {% endif %}
+</header>
+
+<section class="card">
+{% if object_list %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Kampania</th>
+          <th scope="col">Okazja</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="num">Odbiorcy</th>
+          <th scope="col" class="num">Otwarte</th>
+          <th scope="col">Utworzona</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for campaign in object_list %}
+        <tr>
+          <td>
+            <a class="strong" href="{% url 'panel:campaign' campaign.pk %}">{{ campaign.name }}</a>
+            <div class="muted small">{{ campaign.template_version.template.name }}{% if campaign.is_recurring %} · automatyczna{% endif %}{% if campaign.price_tier %} · 🎁 {{ campaign.price_tier.name }}{% endif %}</div>
+          </td>
+          <td>{{ campaign.get_occasion_display }}</td>
+          <td>{% status_badge campaign %}</td>
+          <td class="num">{{ campaign.recipient_count }}</td>
+          <td class="num">{{ campaign.opened_count|percent:campaign.recipient_count }}%</td>
+          <td>{{ campaign.created_at|date:"d.m.Y" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "panel/components/pagination.html" %}
+{% else %}
+  {% url 'panel:campaign_create' as create_url %}
+  {% include "panel/components/empty.html" with icon="✉️" title="Nie masz jeszcze kampanii" text="Utwórz pierwszą — np. automatyczne kartki urodzinowe, które wyślą się same każdego ranka." action_url=create_url action_label="Utwórz kampanię" %}
+{% endif %}
+</section>
+{% endblock %}

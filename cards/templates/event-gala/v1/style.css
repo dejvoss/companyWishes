@@ -1,0 +1,62 @@
+:root {
+  --card-bg-from: #0f0d0b;
+  --card-bg-to: #1d1812;
+  --card-paper: #16130f;
+  --card-ink: #f4ead3;
+  --card-ink-soft: #cbbd9c;
+}
+.tpl {
+  width: 100%;
+  display: grid;
+  gap: var(--space-6);
+  outline: none;
+}
+.tpl.is-entering {
+  animation: tpl-rise 0.8s var(--ease-out) both;
+}
+@keyframes tpl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+.tpl__paper {
+  text-align: center;
+}
+.tpl__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.tpl__message {
+  margin: 0 0 var(--space-6);
+  white-space: pre-line;
+  color: var(--card-ink-soft);
+  text-wrap: pretty;
+}
+.tpl__sender {
+  margin: 0;
+  font-weight: 700;
+  color: var(--brand-accent-ink);
+}
+.tpl__sender::before {
+  content: "— ";
+}
+.tpl__paper {
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 65%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--brand-accent) 40%, transparent);
+  outline-offset: -12px;
+  padding-block: clamp(2.5rem, 9vw, 3.5rem);
+}
+.tpl .kicker {
+  letter-spacing: 0.3em;
+}
+.tpl__headline {
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+}
+.tpl__message {
+  line-height: 1.8;
+}

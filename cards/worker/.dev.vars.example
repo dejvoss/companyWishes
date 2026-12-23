@@ -1,0 +1,2 @@
+# Copy to worker/.dev.vars (gitignored). Must match backend WORKER_SHARED_SECRET.
+WORKER_SHARED_SECRET=dev-only-worker-secret

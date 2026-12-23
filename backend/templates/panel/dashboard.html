@@ -1,0 +1,81 @@
+{% extends "panel/base.html" %}
+{% load panel %}
+{% block title %}Pulpit{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Dzień dobry{% if request.user.first_name %}, {{ request.user.first_name }}{% endif %} 👋</h1>
+    <p class="page-header__lead">{{ company.name }} · {{ today|date:"l, j E Y" }}</p>
+  </div>
+  {% if membership.can_edit %}
+  <div class="page-header__actions">
+    <a class="btn btn--secondary" href="{% url 'panel:employee_import' %}">Importuj pracowników</a>
+    <a class="btn btn--primary" href="{% url 'panel:campaign_create' %}">+ Nowa kampania</a>
+  </div>
+  {% endif %}
+</header>
+
+<section class="grid grid--stats" aria-label="Podsumowanie">
+  <div class="card stat">
+    <div class="stat__label">Aktywni pracownicy</div>
+    <div class="stat__value">{{ employees_count }}</div>
+  </div>
+  <div class="card stat">
+    <div class="stat__label">Trwające kampanie</div>
+    <div class="stat__value">{{ live_campaigns }}</div>
+  </div>
+  <div class="card stat">
+    <div class="stat__label">Wysłane kartki</div>
+    <div class="stat__value">{{ cards_sent }}</div>
+  </div>
+  <div class="card stat">
+    <div class="stat__label">Otwarcia</div>
+    <div class="stat__value">{{ open_rate }}%</div>
+    <progress class="meter" max="100" value="{{ open_rate }}" aria-label="Odsetek otwartych kartek">{{ open_rate }}%</progress>
+  </div>
+</section>
+
+<div class="grid grid--2 section-gap">
+  <section class="card" aria-labelledby="birthdays-title">
+    <div class="card__header"><h2 id="birthdays-title">Urodziny w ciągu 30 dni</h2></div>
+    {% if upcoming_birthdays %}
+    <div class="card__body">
+      <ul class="list-plain">
+        {% for employee in upcoming_birthdays %}
+        <li><span><span class="strong">{{ employee.full_name }}</span>{% if employee.department %} <span class="muted small">· {{ employee.department }}</span>{% endif %}</span><span class="muted">{{ employee.birthday_display }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% else %}
+      {% url 'panel:employee_import' as import_url %}
+      {% include "panel/components/empty.html" with icon="🎂" title="Brak nadchodzących urodzin" text="Zaimportuj pracowników z datami urodzin (tylko dzień i miesiąc), aby kartki wysyłały się automatycznie." action_url=import_url action_label="Importuj z CSV" %}
+    {% endif %}
+  </section>
+
+  <section class="card" aria-labelledby="recent-title">
+    <div class="card__header">
+      <h2 id="recent-title">Ostatnie kampanie</h2>
+      <a class="small" href="{% url 'panel:campaigns' %}">Wszystkie →</a>
+    </div>
+    {% if recent_campaigns %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Kampania</th><th scope="col">Status</th><th scope="col" class="num">Odbiorcy</th></tr></thead>
+        <tbody>
+          {% for campaign in recent_campaigns %}
+          <tr>
+            <td><a class="strong" href="{% url 'panel:campaign' campaign.pk %}">{{ campaign.name }}</a></td>
+            <td>{% status_badge campaign %}</td>
+            <td class="num">{{ campaign.recipient_count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      {% url 'panel:campaign_create' as create_url %}
+      {% include "panel/components/empty.html" with icon="✉️" title="Nie masz jeszcze kampanii" text="Zacznij od kartki urodzinowej wysyłanej automatycznie albo kampanii świątecznej dla całego zespołu." action_url=create_url action_label="Utwórz kampanię" %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

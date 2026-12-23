@@ -1,0 +1,34 @@
+{
+  "template": "jubilee-stars@1",
+  "locale": "pl",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#1f3a5f",
+      "accent": "#e8a33d"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna",
+    "years": 10,
+    "headline": "10 lat razem — dziękujemy, Anna!",
+    "message": "Twoja praca i energia budują tę firmę od dekady.",
+    "sender": "Zespół Demo Firmy"
+  },
+  "signatures": [
+    {
+      "author": "Tomek",
+      "text": "Sto lat, Aniu! 🎉"
+    },
+    {
+      "author": "Kasia z marketingu",
+      "text": "Spełnienia marzeń i wielu wspaniałych projektów!"
+    },
+    {
+      "author": "Piotr",
+      "text": "Najlepszego! Kawa dziś na mnie ☕"
+    }
+  ],
+  "expires_at": "2027-09-23T07:00:00+02:00"
+}

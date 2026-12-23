@@ -1,0 +1,35 @@
+.signatures {
+  width: 100%;
+}
+.signatures__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+.signature {
+  background: var(--card-paper);
+  border-radius: 14px;
+  padding: var(--space-4) 1.1rem;
+  box-shadow: 0 6px 18px -10px rgb(20 20 40 / 0.35);
+  transform: rotate(var(--tilt, 0deg));
+  overflow-wrap: anywhere;
+}
+.signature:nth-child(3n + 1) {
+  --tilt: -1deg;
+}
+.signature:nth-child(3n + 2) {
+  --tilt: 0.8deg;
+}
+.signature__text {
+  margin: 0 0 var(--space-2);
+  white-space: pre-line;
+}
+.signature__author {
+  margin: 0;
+  font-weight: 700;
+  color: var(--brand-accent-ink);
+  font-size: 0.95rem;
+}

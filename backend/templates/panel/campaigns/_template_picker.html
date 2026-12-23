@@ -1,0 +1,27 @@
+<fieldset class="field template-picker{% if form.template.errors %} field--invalid{% endif %}" aria-describedby="template-help">
+  <legend>Szablon kartki<span class="required-mark" aria-hidden="true">*</span></legend>
+  <p class="field__help" id="template-help">Wybierz wygląd kartki. Logo i kolory firmy zostaną dodane automatycznie; okazja kampanii wynika z szablonu.</p>
+  {% for error in form.template.errors %}<p class="field__error" role="alert">{{ error }}</p>{% endfor %}
+  <div class="chip-filter" role="group" aria-label="Pokaż szablony dla okazji" data-template-filter hidden>
+    <button type="button" class="chip-filter__item" data-filter="" aria-pressed="true">Wszystkie</button>
+    {% for value, label in gallery_occasions %}<button type="button" class="chip-filter__item" data-filter="{{ value }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+  </div>
+  <ul class="template-grid" role="list">
+    {% for t in template_gallery %}
+    <li class="template-card" data-occasion="{{ t.occasion }}">
+      <label class="template-card__label">
+        <input class="template-card__input" type="radio" name="{{ form.template.html_name }}" value="{{ t.id }}"{% if t.checked %} checked{% endif %} required>
+        <span class="template-card__thumb"><img src="{{ t.thumbnail_url }}" alt="" loading="lazy" width="195" height="320"></span>
+        <span class="template-card__body">
+          <span class="template-card__name">{{ t.name }}</span>
+          <span class="template-card__meta">{{ t.occasion_label }} · {{ t.locales }}</span>
+          <span class="template-card__badges">{% for feature in t.features %}<span class="badge badge--neutral">{{ feature }}</span>{% endfor %}</span>
+        </span>
+      </label>
+      <a class="template-card__preview" href="{{ t.preview_url }}" target="_blank" rel="noopener">Podgląd na żywo ↗<span class="visually-hidden"> — {{ t.name }}</span></a>
+    </li>
+    {% empty %}
+    <li class="field__help">Brak opublikowanych szablonów — poproś administratora o import (<code>sync_templates</code>).</li>
+    {% endfor %}
+  </ul>
+</fieldset>

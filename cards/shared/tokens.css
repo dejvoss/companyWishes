@@ -1,0 +1,31 @@
+/* Base design tokens. --brand-* are overridden per company by the Worker
+   (inline <style nonce>) and refined for contrast by runtime.js. */
+:root {
+  --brand-primary: #333333;
+  --brand-accent: #999999;
+  /* Contrast-safe variants, computed by the runtime against --card-paper. */
+  --brand-primary-ink: var(--brand-primary);
+  --brand-accent-ink: color-mix(in srgb, var(--brand-accent) 55%, #000);
+
+  --card-bg-from: #fde2e4;
+  --card-bg-to: #e2ece9;
+  --card-paper: #fffdf8;
+  --card-ink: #23272f;
+  --card-ink-soft: #4b5160;
+  --card-radius: 16px;
+  --card-shadow: 0 24px 60px -24px rgb(20 20 40 / 0.35), 0 4px 14px rgb(20 20 40 / 0.08);
+
+  --font-display: "Card Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: ui-rounded, "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+}

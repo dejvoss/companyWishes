@@ -1,0 +1,30 @@
+{
+  "slug": "event-gala",
+  "version": 1,
+  "occasion": "event",
+  "name": "Zaproszenie — gala",
+  "locales": ["pl", "en"],
+  "features": {
+    "envelope": true,
+    "signatures": false,
+    "gift_picker": false,
+    "actions": []
+  },
+  "fields": {
+    "first_name": {
+      "required": true
+    },
+    "years": {
+      "required": false
+    },
+    "message": {
+      "required": true,
+      "max_length": 500
+    }
+  },
+  "brand": {
+    "uses": ["--brand-primary", "--brand-accent", "logo"],
+    "backgrounds": ["#16130f"],
+    "min_contrast": "AA"
+  }
+}

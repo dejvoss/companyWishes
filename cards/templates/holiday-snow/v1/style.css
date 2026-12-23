@@ -1,0 +1,54 @@
+:root {
+  --card-bg-from: #0f3d2e;
+  --card-bg-to: #1c5a45;
+  --card-paper: #fffdf8;
+  --card-ink: #1d2433;
+  --card-ink-soft: #465063;
+}
+.xmas {
+  width: 100%;
+  display: grid;
+  gap: var(--space-6);
+  outline: none;
+}
+.xmas.is-entering {
+  animation: xmas-rise 0.8s var(--ease-out) both;
+}
+@keyframes xmas-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+.xmas__paper {
+  text-align: center;
+  border-top: 6px solid var(--brand-accent);
+  background-image: radial-gradient(circle at 12% 18%, rgb(0 0 0 / 0.03) 0 2px, transparent 3px);
+  background-size: 28px 28px;
+}
+.xmas__tree {
+  font-size: 3rem;
+  margin: 0 0 var(--space-2);
+  line-height: 1;
+}
+.xmas__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.xmas__message {
+  margin: 0 0 var(--space-6);
+  white-space: pre-line;
+  color: var(--card-ink-soft);
+}
+.xmas__sender {
+  margin: 0;
+  font-weight: 700;
+  color: var(--brand-accent-ink);
+}
+.xmas__sender::before {
+  content: "— ";
+}

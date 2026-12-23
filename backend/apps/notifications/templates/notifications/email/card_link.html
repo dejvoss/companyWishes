@@ -1,0 +1,9 @@
+{% extends "notifications/email/_layout.html" %}
+{% block content %}
+<p style="margin:0 0 16px;font-size:22px;font-weight:bold;">Cześć{% if first_name %} {{ first_name }}{% endif %}!</p>
+<p style="margin:0 0 24px;">{{ sender }} przygotował(a) dla Ciebie kartkę.</p>
+<p style="margin:0 0 24px;">
+  <a href="{{ card_url }}" style="display:inline-block;background:{{ company.primary_color }};color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:999px;">Otwórz kartkę</a>
+</p>
+<p style="margin:0;font-size:13px;color:#6b7280;">Link jest osobisty — prosimy nie przekazywać go dalej.</p>
+{% endblock %}

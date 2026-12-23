@@ -1,0 +1,54 @@
+:root {
+  --card-bg-from: #fde2e4;
+  --card-bg-to: #fff1c1;
+  --card-paper: #fffdf8;
+  --card-ink: #23272f;
+  --card-ink-soft: #4b5160;
+}
+.bday {
+  width: 100%;
+  display: grid;
+  gap: var(--space-6);
+  outline: none;
+}
+.bday.is-entering {
+  animation: bday-rise 0.8s var(--ease-out) both;
+}
+@keyframes bday-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+.bday__paper {
+  text-align: center;
+  border-top: 6px solid var(--brand-accent);
+}
+.bday__cake {
+  display: block;
+  margin: 0 auto var(--space-2);
+  width: 96px;
+  height: 96px;
+}
+.bday__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.bday__message {
+  margin: 0 0 var(--space-6);
+  white-space: pre-line;
+  color: var(--card-ink-soft);
+  text-wrap: pretty;
+}
+.bday__sender {
+  margin: 0;
+  font-weight: 700;
+  color: var(--brand-accent-ink);
+}
+.bday__sender::before {
+  content: "— ";
+}

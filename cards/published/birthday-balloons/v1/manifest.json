@@ -1,0 +1,30 @@
+{
+  "slug": "birthday-balloons",
+  "version": 1,
+  "occasion": "birthday",
+  "name": "Urodziny — balony",
+  "locales": ["pl", "en"],
+  "features": {
+    "envelope": true,
+    "signatures": true,
+    "gift_picker": true,
+    "actions": []
+  },
+  "fields": {
+    "first_name": {
+      "required": true
+    },
+    "years": {
+      "required": false
+    },
+    "message": {
+      "required": true,
+      "max_length": 600
+    }
+  },
+  "brand": {
+    "uses": ["--brand-primary", "--brand-accent", "logo"],
+    "backgrounds": ["#ffffff"],
+    "min_contrast": "AA"
+  }
+}

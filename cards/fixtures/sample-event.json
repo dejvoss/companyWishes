@@ -1,0 +1,59 @@
+{
+  "template": "event-gala@1",
+  "locale": "pl",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#1f3a5f",
+      "accent": "#e8a33d"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna",
+    "years": 5,
+    "headline": "Gala 10-lecia firmy",
+    "message": "Zapraszamy na wieczór pełen wspomnień i dobrej muzyki.\n12 grudnia 2026, godz. 19:00\nHotel Bristol, Warszawa",
+    "sender": "Zarząd Demo Firmy"
+  },
+  "signatures": [
+    {
+      "author": "Tomek",
+      "text": "Sto lat, Aniu! 🎉"
+    },
+    {
+      "author": "Kasia z marketingu",
+      "text": "Spełnienia marzeń i wielu wspaniałych projektów!"
+    },
+    {
+      "author": "Piotr",
+      "text": "Najlepszego! Kawa dziś na mnie ☕"
+    }
+  ],
+  "expires_at": "2027-09-23T07:00:00+02:00",
+  "gift": {
+    "deadline": "2026-12-10",
+    "is_open": true,
+    "selected": null,
+    "options": [
+      {
+        "id": "1",
+        "name": "Zestaw kawowy z młynkiem",
+        "description": "Kawa speciality z palarni rzemieślniczej i ręczny młynek.",
+        "image_url": null
+      },
+      {
+        "id": "2",
+        "name": "Zestaw kosmetyków naturalnych",
+        "description": "Polskie kosmetyki w drewnianym pudełku.",
+        "image_url": null
+      },
+      {
+        "id": "3",
+        "name": "Koc i kubek termiczny",
+        "description": "Miękki koc z wełny merino i kubek 450 ml.",
+        "image_url": null
+      }
+    ]
+  }
+}

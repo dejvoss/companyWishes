@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Build output
+
+# IDE
+.idea/
+
+# Cards (Node / Cloudflare)
+node_modules/
+cards/dist/
+cards/worker/src/generated/
+cards/worker/.dev.vars
+.wrangler/
+cards/test-results/
+cards/playwright-report/
+
+# Cloudflare Tunnel token — never commit
+backend/tunnel.env
+
+# Gitea runner registration token
+ops/gitea-runner/runner.env

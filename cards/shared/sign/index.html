@@ -1,0 +1,24 @@
+<header data-brand hidden></header>
+<article class="paper sign">
+  <p class="sign__emoji" aria-hidden="true">✍️</p>
+  <h1 class="sign__title" data-sign-title></h1>
+  <p class="sign__count" data-sign-count></p>
+  <p class="banner" data-t="sign_surprise"></p>
+  <form class="sign__form" data-sign-form novalidate>
+    <div class="field">
+      <label for="sign-author" data-t="sign_author"></label>
+      <input id="sign-author" name="author_name" autocomplete="name" required maxlength="80" data-t-placeholder="sign_author_placeholder">
+    </div>
+    <div class="field">
+      <label for="sign-message" data-t="sign_message"></label>
+      <textarea id="sign-message" name="message" rows="4" required maxlength="500" aria-describedby="sign-message-count"></textarea>
+      <p id="sign-message-count" class="field__hint" aria-live="polite">0 / 500</p>
+    </div>
+    <p class="form-error" role="alert" data-sign-error hidden></p>
+    <button type="submit" class="button" data-t="sign_submit"></button>
+  </form>
+  <div class="sign__done" data-sign-done role="status" tabindex="-1" hidden>
+    <p class="sign__title" data-t="sign_done_title"></p>
+    <p data-t="sign_done_text"></p>
+  </div>
+</article>

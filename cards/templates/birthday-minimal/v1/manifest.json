@@ -1,0 +1,30 @@
+{
+  "slug": "birthday-minimal",
+  "version": 1,
+  "occasion": "birthday",
+  "name": "Urodziny — minimalistyczna",
+  "locales": ["pl", "en"],
+  "features": {
+    "envelope": false,
+    "signatures": true,
+    "gift_picker": false,
+    "actions": []
+  },
+  "fields": {
+    "first_name": {
+      "required": true
+    },
+    "years": {
+      "required": false
+    },
+    "message": {
+      "required": true,
+      "max_length": 500
+    }
+  },
+  "brand": {
+    "uses": ["--brand-primary", "--brand-accent", "logo"],
+    "backgrounds": ["#fffdf9"],
+    "min_contrast": "AA"
+  }
+}

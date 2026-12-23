@@ -1,0 +1,85 @@
+.gift {
+  width: 100%;
+}
+.gift__intro {
+  text-align: center;
+  color: var(--card-ink-soft);
+  margin-top: 0;
+}
+.gift__status {
+  margin-bottom: var(--space-4);
+}
+.gift__options {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+}
+.gift-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.gift-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.gift-option__body {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--card-ink) 14%, transparent);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.gift-option__image {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 10px;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--brand-accent) 12%, var(--card-paper));
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+.gift-option__name {
+  display: block;
+  font-weight: 700;
+  margin: 0;
+}
+.gift-option__description {
+  display: block;
+  margin: var(--space-1) 0 0;
+  font-size: 0.925rem;
+  color: var(--card-ink-soft);
+}
+.gift-option input:checked + .gift-option__body {
+  border-color: var(--brand-accent-ink);
+  background: color-mix(in srgb, var(--brand-accent) 8%, var(--card-paper));
+}
+.gift-option input:focus-visible + .gift-option__body {
+  outline: 3px solid var(--brand-accent-ink);
+  outline-offset: 2px;
+}
+.gift__address {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+}
+.gift__address legend {
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+.gift__note {
+  font-size: 0.85rem;
+  color: var(--card-ink-soft);
+  text-align: center;
+  margin-bottom: 0;
+}

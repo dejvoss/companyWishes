@@ -1,0 +1,27 @@
+{% extends "panel/base.html" %}
+{% block title %}Dodaj odbiorców{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="{% url 'panel:campaigns' %}">Kampanie</a> / <a href="{% url 'panel:campaign' campaign.pk %}">{{ campaign.name }}</a> /</div>
+    <h1>Dodaj odbiorców</h1>
+    <p class="page-header__lead">Osoby już dodane zostaną pominięte. Dodawani są tylko aktywni pracownicy.</p>
+  </div>
+</header>
+<div class="card"><div class="card__body">
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {% include "panel/components/form_errors.html" %}
+    {% include "panel/components/field.html" with field=form.mode %}
+    <div data-show-when="mode=department">{% include "panel/components/field.html" with field=form.department %}</div>
+    <div data-show-when="mode=selected">
+      {% include "panel/components/field.html" with field=form.employees %}
+      <p class="field__help">Przytrzymaj Ctrl (Cmd na Macu), aby zaznaczyć kilka osób.</p>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">Dodaj</button>
+      <a class="btn btn--ghost" href="{% url 'panel:campaign' campaign.pk %}">Anuluj</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

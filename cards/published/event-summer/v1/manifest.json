@@ -1,0 +1,30 @@
+{
+  "slug": "event-summer",
+  "version": 1,
+  "occasion": "event",
+  "name": "Zaproszenie — integracja",
+  "locales": ["pl", "en"],
+  "features": {
+    "envelope": false,
+    "signatures": false,
+    "gift_picker": false,
+    "actions": []
+  },
+  "fields": {
+    "first_name": {
+      "required": true
+    },
+    "years": {
+      "required": false
+    },
+    "message": {
+      "required": true,
+      "max_length": 500
+    }
+  },
+  "brand": {
+    "uses": ["--brand-primary", "--brand-accent", "logo"],
+    "backgrounds": ["#ffffff"],
+    "min_contrast": "AA"
+  }
+}

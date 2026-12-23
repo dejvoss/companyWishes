@@ -1,0 +1,104 @@
+# Backend stack — the same file runs on the server and on a laptop (docs/deploy.md).
+# Ingress is a Cloudflare Tunnel: no published ports, no TLS certificates here;
+# the only way in is through Cloudflare. Secrets: `.env` (app) and `tunnel.env`
+# (tunnel token only) — never committed.
+#
+# Deploy:  deploy/deploy.sh <git-ref>   (build → migrate as a separate step → up → sync_templates)
+
+# Fixed project name: containers ofnn-wishes-web-1, …, volumes ofnn-wishes_postgres_data, …
+# regardless of the checkout directory. Do not change after the first deploy
+# (the database volume name depends on it).
+name: ofnn-wishes
+
+x-app: &app
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+  image: ofnn-wishes-app:latest
+  env_file: .env
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  # Outbound-only connection to Cloudflare. Public hostname → http://web:8000 is set on
+  # the tunnel in Cloudflare (Zero Trust → Networks → Tunnels). One running connector
+  # per tunnel/environment: a laptop and the server must use different tunnels.
+  cloudflared:
+    image: cloudflare/cloudflared:2026.9.1
+    command: tunnel --no-autoupdate run
+    env_file: tunnel.env        # TUNNEL_TOKEN only; the app's secrets stay out of this container
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [web]
+
+  web:
+    <<: *app
+    # Public service behind the tunnel. Not published on the host; admin disabled (404).
+    environment:
+      ADMIN_ENABLED: "false"
+
+  # Backoffice (Django admin), never behind Cloudflare. Published only on the host's
+  # loopback; reach it from the tailnet with:  tailscale serve --bg --https=443 http://127.0.0.1:8765
+  # (laptop: http://localhost:8765/<DJANGO_ADMIN_URL>)
+  admin:
+    <<: *app
+    environment:
+      ADMIN_ENABLED: "true"
+      INTERNAL_ADMIN: "true"
+    ports: ["127.0.0.1:${ADMIN_PORT:-8765}:8000"]
+
+  worker:
+    <<: *app
+    command: celery -A companywishes worker --loglevel=INFO --concurrency=4
+    healthcheck:
+      test: ["CMD", "celery", "-A", "companywishes", "inspect", "ping", "--timeout", "5"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+
+  beat:
+    <<: *app
+    # Exactly one beat instance — never scale this service.
+    command: celery -A companywishes beat --loglevel=INFO --schedule=/tmp/celerybeat-schedule
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "check_health"]
+      interval: 5m
+      timeout: 30s
+      retries: 2
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      retries: 5
+
+  redis:
+    image: redis:8
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+      REDISCLI_AUTH: ${REDIS_PASSWORD}   # redis-cli reads it; no password in argv
+    # AOF: queued tasks survive a restart.
+    command: ["sh", "-c", "exec redis-server --appendonly yes --appendfsync everysec --requirepass \"$$REDIS_PASSWORD\""]
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      interval: 10s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:

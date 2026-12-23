@@ -1,0 +1,36 @@
+{% extends "panel/base.html" %}
+{% block title %}Pracownicy{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Pracownicy</h1>
+    <p class="page-header__lead">Lista, z której powstają kartki. Import CSV aktualizuje istniejące osoby — nie tworzy duplikatów.</p>
+  </div>
+  <div class="page-header__actions">
+    <a class="btn btn--secondary" href="{% url 'panel:employee_export' %}">Eksportuj CSV</a>
+    {% if membership.can_edit %}
+    <a class="btn btn--secondary" href="{% url 'panel:employee_import' %}">Importuj CSV</a>
+    <a class="btn btn--primary" href="{% url 'panel:employee_create' %}">+ Dodaj osobę</a>
+    {% endif %}
+  </div>
+</header>
+
+<section class="card">
+  <form class="toolbar" method="get" role="search"
+        hx-get="{% url 'panel:employees' %}" hx-target="#employee-table" hx-swap="outerHTML"
+        hx-trigger="input delay:300ms, change, submit"
+        hx-push-url="true" hx-indicator="#search-spinner">
+    <label for="q" class="visually-hidden">Szukaj</label>
+    <input type="search" id="q" name="q" value="{{ q }}" placeholder="Szukaj po imieniu, e-mailu, dziale…" autocomplete="off">
+    <label for="status" class="visually-hidden">Status</label>
+    <select id="status" name="status">
+      <option value="active"{% if status == "active" %} selected{% endif %}>Aktywni</option>
+      <option value="inactive"{% if status == "inactive" %} selected{% endif %}>Nieaktywni</option>
+      <option value="all"{% if status == "all" %} selected{% endif %}>Wszyscy</option>
+    </select>
+    <noscript><button class="btn btn--secondary" type="submit">Filtruj</button></noscript>
+    <span id="search-spinner" class="spinner htmx-indicator" aria-hidden="true"></span>
+  </form>
+  {% include "panel/employees/_table.html" %}
+</section>
+{% endblock %}

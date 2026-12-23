@@ -1,0 +1,67 @@
+{% extends "panel/base.html" %}
+{% block title %}Ustawienia firmy{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Ustawienia firmy</h1>
+    <p class="page-header__lead">Identyfikacja wizualna kartek, dane do faktur i adres dla prezentów domyślnych.</p>
+  </div>
+</header>
+
+<div class="grid grid--sidebar">
+  <form method="post" enctype="multipart/form-data" class="card" novalidate>
+    {% csrf_token %}
+    <div class="card__body form">
+      {% include "panel/components/form_errors.html" %}
+      <h2>Branding</h2>
+      <div class="form-grid">
+        {% include "panel/components/field.html" with field=form.name %}
+        {% include "panel/components/field.html" with field=form.sender_name %}
+      </div>
+      <div class="form-grid">
+        {% include "panel/components/field.html" with field=form.primary_color %}
+        {% include "panel/components/field.html" with field=form.accent_color %}
+      </div>
+      {% if object.logo %}<img class="logo-preview" src="{{ object.logo.url }}" alt="Aktualne logo {{ object.name }}">{% endif %}
+      {% include "panel/components/field.html" with field=form.logo %}
+
+      <h2>Dane do faktur</h2>
+      <div class="form-grid">
+        {% include "panel/components/field.html" with field=form.tax_id %}
+        {% include "panel/components/field.html" with field=form.billing_email %}
+      </div>
+
+      <h2>Adres biura</h2>
+      <p class="field__help">Tu trafią prezenty osób, które nie wybiorą prezentu do terminu.</p>
+      {% include "panel/components/field.html" with field=form.office_street %}
+      <div class="form-grid">
+        {% include "panel/components/field.html" with field=form.office_postal_code %}
+        {% include "panel/components/field.html" with field=form.office_city %}
+      </div>
+      <div class="form-actions"><button type="submit" class="btn btn--primary">Zapisz ustawienia</button></div>
+    </div>
+  </form>
+
+  <aside class="stack">
+    <section class="card" aria-labelledby="domains-title">
+      <div class="card__header"><h2 id="domains-title">Adresy kartek</h2></div>
+      <div class="card__body">
+        <ul class="list-plain">
+          {% for domain in domains %}
+          <li><code>{{ domain.host }}</code>{% if domain.is_primary %}<span class="badge badge--success">główny</span>{% else %}<span class="badge badge--neutral">alias → 301</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <p class="small muted section-gap">Zmiana adresu lub własna domena (np. kartki.twojafirma.pl) — napisz do nas. Stare linki nadal będą działać.</p>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="members-title">
+      <div class="card__header"><h2 id="members-title">Dostęp do panelu</h2></div>
+      <div class="card__body">
+        <ul class="list-plain">
+          {% for m in members %}<li><span>{{ m.user.email }}</span><span class="muted small">{{ m.get_role_display }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

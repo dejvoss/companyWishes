@@ -1,0 +1,71 @@
+:root {
+  --card-bg-from: #1f2a44;
+  --card-bg-to: #3d4e7a;
+  --card-paper: #fffdf8;
+  --card-ink: #1d2433;
+  --card-ink-soft: #465063;
+}
+.jubilee {
+  width: 100%;
+  display: grid;
+  gap: var(--space-6);
+  animation: jubilee-rise 0.9s var(--ease-out) both;
+}
+@keyframes jubilee-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.jubilee__paper {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.jubilee__paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+}
+.jubilee__years {
+  margin: var(--space-2) 0 var(--space-6);
+  display: grid;
+  justify-items: center;
+}
+.jubilee__number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  font-size: clamp(4.5rem, 22vw, 7rem);
+  color: var(--brand-primary-ink);
+}
+.jubilee__label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--card-ink-soft);
+}
+.jubilee__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5.5vw, 2.2rem);
+  line-height: 1.25;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.jubilee__message {
+  margin: 0 0 var(--space-6);
+  white-space: pre-line;
+  color: var(--card-ink-soft);
+}
+.jubilee__sender {
+  margin: 0;
+  font-weight: 700;
+  color: var(--brand-accent-ink);
+}
+.jubilee__sender::before {
+  content: "— ";
+}

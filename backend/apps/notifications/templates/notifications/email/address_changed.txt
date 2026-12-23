@@ -1,0 +1,8 @@
+{% autoescape off %}Cześć{% if first_name %} {{ first_name }}{% endif %}!
+
+Adres wysyłki prezentu od {{ sender }} został właśnie zmieniony.
+
+Jeśli to Ty — wszystko w porządku, nic nie musisz robić.
+Jeśli nie — otwórz swoją kartkę i popraw adres: {{ card_url }}
+oraz daj znać działowi HR, bo ktoś mógł otrzymać Twój link.
+{% endautoescape %}

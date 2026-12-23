@@ -1,0 +1,27 @@
+{% extends "panel/base.html" %}
+{% block title %}Usuń dane{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="{% url 'panel:employees' %}">Pracownicy</a> / <a href="{% url 'panel:employee_edit' object.pk %}">{{ object.full_name }}</a> /</div>
+    <h1>Usunąć dane: {{ object.full_name }}?</h1>
+  </div>
+</header>
+<div class="card"><div class="card__body">
+  <div class="alert alert--warning" role="note">
+    <div>
+      Ta operacja jest nieodwracalna (RODO). Usuniemy:
+      <ul>
+        <li>dane osobowe tej osoby z listy pracowników,</li>
+        <li>personalizację i podpisy na wysłanych do niej kartkach — linki pokażą ogólną kartkę.</li>
+      </ul>
+      Jeśli osoba po prostu odeszła z firmy, rozważ oznaczenie jej jako nieaktywnej.
+    </div>
+  </div>
+  <form method="post" class="form-actions">
+    {% csrf_token %}
+    <button type="submit" class="btn btn--danger">Tak, usuń dane</button>
+    <a class="btn btn--secondary" href="{% url 'panel:employee_edit' object.pk %}">Anuluj</a>
+  </form>
+</div></div>
+{% endblock %}

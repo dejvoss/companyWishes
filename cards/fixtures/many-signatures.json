@@ -1,0 +1,182 @@
+{
+  "template": "birthday-confetti@1",
+  "locale": "pl",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#1f3a5f",
+      "accent": "#e8a33d"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna",
+    "years": 5,
+    "headline": "Wszystkiego najlepszego, Anna!",
+    "message": "Dużo zdrowia, radości i samych dobrych dni.\nDziękujemy, że jesteś z nami!",
+    "sender": "Zespół Demo Firmy"
+  },
+  "signatures": [
+    {
+      "author": "Osoba 1",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 2",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 3",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 4",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 5",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 6",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 7",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 8",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 9",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 10",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 11",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 12",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 13",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 14",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 15",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 16",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 17",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 18",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 19",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 20",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 21",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 22",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 23",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 24",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 25",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 26",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 27",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 28",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 29",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 30",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 31",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 32",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 33",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 34",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 35",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 36",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 37",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    },
+    {
+      "author": "Osoba 38",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 39",
+      "text": "Sto lat!"
+    },
+    {
+      "author": "Osoba 40",
+      "text": "Wszystkiego najlepszego, spełnienia marzeń i dużo słońca na co dzień!"
+    }
+  ],
+  "expires_at": "2027-09-23T07:00:00+02:00"
+}

@@ -1,0 +1,60 @@
+{% extends "panel/_base_html.html" %}
+{% load panel %}
+{% block body_attrs %} hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'{% endblock %}
+{% block body %}
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<div class="shell">
+  <aside class="sidebar" aria-label="Nawigacja główna">
+    <div class="mobile-bar">
+      <a class="logo" href="{% url 'panel:dashboard' %}"><span class="logo__mark" aria-hidden="true">✉</span>Życzenia</a>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="sidebar-panel">Menu</button>
+    </div>
+    <a class="logo" href="{% url 'panel:dashboard' %}"><span class="logo__mark" aria-hidden="true">✉</span>Życzenia</a>
+    <div class="sidebar__panel" id="sidebar-panel">
+      <nav class="nav">
+        <a href="{% url 'panel:dashboard' %}" class="{% nav_active 'panel:dashboard' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Pulpit
+        </a>
+        <a href="{% url 'panel:campaigns' %}" class="{% nav_active 'panel:campaigns' 'panel:campaign' 'panel:campaign_create' 'panel:campaign_edit' 'panel:campaign_add_recipients' 'panel:recipient_signatures' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Kampanie
+        </a>
+        <a href="{% url 'panel:employees' %}" class="{% nav_active 'panel:employees' 'panel:employee_create' 'panel:employee_edit' 'panel:employee_import' 'panel:employee_delete' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/></svg>Pracownicy
+        </a>
+        {% if membership.can_manage_company %}
+        <a href="{% url 'panel:settings' %}" class="{% nav_active 'panel:settings' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Ustawienia firmy
+        </a>
+        {% endif %}
+      </nav>
+
+      <div class="sidebar__footer">
+        {% if all_memberships|length > 1 %}
+        <form method="post" action="{% url 'panel:switch_company' %}" class="company-switch">
+          {% csrf_token %}
+          <label for="company-switch" class="visually-hidden">Aktywna firma</label>
+          <select id="company-switch" name="company_id" data-autosubmit>
+            {% for m in all_memberships %}
+            <option value="{{ m.company_id }}"{% if m.company_id == company.pk %} selected{% endif %}>{{ m.company.name }}</option>
+            {% endfor %}
+          </select>
+          <noscript><button class="btn btn--sm btn--secondary" type="submit">Zmień</button></noscript>
+        </form>
+        {% elif company %}
+        <div class="sidebar__user strong">{{ company.name }}</div>
+        {% endif %}
+        <div class="sidebar__user">{{ request.user.email }}{% if membership %} · {{ membership.get_role_display }}{% endif %}</div>
+        <form method="post" action="{% url 'panel:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--ghost btn--sm btn--block">Wyloguj się</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    {% include "panel/components/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

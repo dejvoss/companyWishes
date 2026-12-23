@@ -1,0 +1,41 @@
+<div id="employee-table" aria-live="polite">
+{% if object_list %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Imię i nazwisko</th>
+          <th scope="col">Stanowisko / dział</th>
+          <th scope="col">Urodziny</th>
+          <th scope="col">Zatrudniony</th>
+          <th scope="col"><span class="visually-hidden">Akcje</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for employee in object_list %}
+        <tr>
+          <td>
+            <div class="strong">{{ employee.full_name }}{% if not employee.is_active %} <span class="badge badge--neutral">nieaktywny</span>{% endif %}</div>
+            <div class="muted small">{{ employee.email|default:employee.external_id }}</div>
+          </td>
+          <td>{{ employee.position|default:"—" }}<div class="muted small">{{ employee.department }}</div></td>
+          <td>{{ employee.birthday_display|default:"—" }}</td>
+          <td>{{ employee.hired_on|date:"d.m.Y"|default:"—" }}</td>
+          <td class="actions">
+            {% if membership.can_edit %}<a class="btn btn--ghost btn--sm" href="{% url 'panel:employee_edit' employee.pk %}">Edytuj<span class="visually-hidden"> {{ employee.full_name }}</span></a>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "panel/components/pagination.html" with htmx_target="#employee-table" %}
+{% else %}
+  {% if q %}
+    {% include "panel/components/empty.html" with icon="🔍" title="Nic nie znaleziono" text="Spróbuj innej frazy albo zmień filtr statusu." %}
+  {% else %}
+    {% url 'panel:employee_import' as import_url %}
+    {% include "panel/components/empty.html" with icon="👥" title="Brak pracowników" text="Zaimportuj listę z pliku CSV (np. eksport z systemu HR) albo dodaj osoby ręcznie." action_url=import_url action_label="Importuj z CSV" %}
+  {% endif %}
+{% endif %}
+</div>

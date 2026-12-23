@@ -1,0 +1,11 @@
+{% autoescape off %}Cześć{% if first_name %} {{ first_name }}{% endif %}!
+
+{{ sender }} przygotował(a) dla Ciebie kartkę. Otwórz ją tutaj:
+
+{{ card_url }}
+
+Link jest osobisty — prosimy nie przekazywać go dalej.
+
+--
+Wiadomość wysłana w imieniu firmy {{ company.name }} przez serwis Życzenia (życzenia.com.pl).
+{% endautoescape %}

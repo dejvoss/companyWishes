@@ -1,0 +1,58 @@
+<div id="recipients-table">
+{% with page_obj=recipients_page %}
+{% if page_obj.object_list %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Osoba</th>
+          <th scope="col">Otwarcie</th>
+          <th scope="col" class="num">Podpisy</th>
+          {% if object.has_gifts %}<th scope="col">Prezent</th>{% endif %}
+          <th scope="col"><span class="visually-hidden">Akcje</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in page_obj.object_list %}
+        <tr id="recipient-{{ r.pk }}">
+          <td>
+            <div class="strong">{{ r.display_name|default:"(dane usunięte)" }}</div>
+            <div class="muted small">{{ r.email|default:"brak e-maila — użyj eksportu linków" }}{% if r.occasion_year %} · {{ r.created_at|date:"d.m.Y" }}{% endif %}</div>
+          </td>
+          <td>
+            {% if r.first_opened_at %}<span class="badge badge--success">{{ r.first_opened_at|date:"d.m H:i" }}</span>
+            {% elif r.is_issued %}<span class="badge badge--neutral">jeszcze nie</span>
+            {% else %}<span class="muted small">link po opłaceniu</span>{% endif %}
+          </td>
+          <td class="num">{{ r.signature_count }}</td>
+          {% if object.has_gifts %}
+          <td>{% if r.selection %}{{ r.selection.product_name }}{% if r.selection.is_default %} <span class="muted small">(domyślny)</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</td>
+          {% endif %}
+          <td class="actions">
+            {% if r.is_issued %}<a class="btn btn--ghost btn--sm" href="{% url 'panel:recipient_signatures' object.pk r.pk %}">Podpisy</a>{% endif %}
+            {% if object.is_editable and membership.can_edit %}
+            <form method="post" action="{% url 'panel:campaign_remove_recipient' object.pk r.pk %}" class="inline-form"
+                  hx-post="{% url 'panel:campaign_remove_recipient' object.pk r.pk %}" hx-target="#recipient-{{ r.pk }}" hx-swap="outerHTML">
+              {% csrf_token %}
+              <button type="submit" class="btn btn--ghost btn--sm">Usuń<span class="visually-hidden"> {{ r.display_name }}</span></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "panel/components/pagination.html" with htmx_target="#recipients-table" %}
+{% else %}
+  {% if object.is_recurring %}
+    {% include "panel/components/empty.html" with icon="⏰" title="Jeszcze nikt nie świętował" text="Kartki automatyczne tworzą się każdego ranka o 7:00 dla osób, które mają tego dnia okazję." %}
+  {% elif object.is_editable %}
+    {% url 'panel:campaign_add_recipients' object.pk as add_url %}
+    {% include "panel/components/empty.html" with icon="👥" title="Brak odbiorców" text="Dodaj cały zespół, dział albo wybrane osoby." action_url=add_url action_label="Dodaj odbiorców" %}
+  {% else %}
+    {% include "panel/components/empty.html" with icon="👥" title="Brak odbiorców" %}
+  {% endif %}
+{% endif %}
+{% endwith %}
+</div>

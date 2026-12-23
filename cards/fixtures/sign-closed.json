@@ -1,0 +1,17 @@
+{
+  "template": "birthday-confetti@1",
+  "locale": "pl",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#1f3a5f",
+      "accent": "#e8a33d"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna"
+  },
+  "signature_count": 12,
+  "can_sign": false
+}

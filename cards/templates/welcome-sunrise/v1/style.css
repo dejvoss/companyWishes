@@ -1,0 +1,50 @@
+:root {
+  --card-bg-from: #ffd9c2;
+  --card-bg-to: #d9c9f2;
+  --card-paper: #fffdf8;
+  --card-ink: #262233;
+  --card-ink-soft: #565066;
+}
+.tpl {
+  width: 100%;
+  display: grid;
+  gap: var(--space-6);
+  outline: none;
+}
+.tpl.is-entering {
+  animation: tpl-rise 0.8s var(--ease-out) both;
+}
+@keyframes tpl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+.tpl__paper {
+  text-align: center;
+}
+.tpl__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.tpl__message {
+  margin: 0 0 var(--space-6);
+  white-space: pre-line;
+  color: var(--card-ink-soft);
+  text-wrap: pretty;
+}
+.tpl__sender {
+  margin: 0;
+  font-weight: 700;
+  color: var(--brand-accent-ink);
+}
+.tpl__sender::before {
+  content: "— ";
+}
+.tpl__paper {
+  border-top: 6px solid var(--brand-accent);
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{{ company.name }}</title></head>
+<body style="margin:0;padding:0;background:#f4f1ec;font-family:Arial,Helvetica,sans-serif;color:#23272f;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ec;padding:32px 12px;">
+  <tr><td align="center">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;">
+      <tr><td style="height:6px;background:{{ company.primary_color }};"></td></tr>
+      <tr><td style="padding:32px 32px 8px;font-size:16px;line-height:1.6;">{% block content %}{% endblock %}</td></tr>
+      <tr><td style="padding:16px 32px 32px;font-size:12px;color:#6b7280;line-height:1.5;">
+        Wiadomość wysłana w imieniu firmy {{ company.name }} przez serwis Życzenia (życzenia.com.pl).
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

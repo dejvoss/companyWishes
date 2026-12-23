@@ -1,0 +1,45 @@
+{
+  "template": "holiday-snow@1",
+  "locale": "pl",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#1f3a5f",
+      "accent": "#e8a33d"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna",
+    "years": 5,
+    "headline": "Wesołych Świąt, Anna!",
+    "message": "Dziękujemy za ten rok.",
+    "sender": "Zespół Demo Firmy"
+  },
+  "signatures": [
+    {
+      "author": "Tomek",
+      "text": "Sto lat, Aniu! 🎉"
+    },
+    {
+      "author": "Kasia z marketingu",
+      "text": "Spełnienia marzeń i wielu wspaniałych projektów!"
+    },
+    {
+      "author": "Piotr",
+      "text": "Najlepszego! Kawa dziś na mnie ☕"
+    }
+  ],
+  "expires_at": "2027-09-23T07:00:00+02:00",
+  "gift": {
+    "deadline": "2026-12-10",
+    "is_open": false,
+    "selected": {
+      "option_id": "1",
+      "name": "Zestaw kawowy z młynkiem",
+      "city": "Warszawa",
+      "is_default": true
+    },
+    "options": []
+  }
+}

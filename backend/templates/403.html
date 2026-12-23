@@ -1,0 +1,7 @@
+{% extends "panel/auth/_layout.html" %}
+{% block title %}Brak dostępu{% endblock %}
+{% block content %}
+<h1>Brak dostępu</h1>
+<p>{% if exception %}{{ exception }}{% else %}Nie masz uprawnień do tej strony.{% endif %}</p>
+<a class="btn btn--primary btn--block" href="/">Wróć na pulpit</a>
+{% endblock %}

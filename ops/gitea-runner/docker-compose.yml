@@ -1,0 +1,24 @@
+# Gitea Actions runner (act_runner) for this repository — see docs/deploy.md, "Gitea Actions".
+# Run it on a machine in your tailnet (e.g. next to Gitea), NOT on the production server:
+# CI builds images and runs browsers, and the runner controls the host's Docker.
+#
+#   cp runner.env.example runner.env   # fill in GITEA_INSTANCE_URL and the registration token
+#   docker-compose up -d
+services:
+  runner:
+    image: gitea/act_runner:0.6.1
+    restart: unless-stopped
+    # Host network: the runner reaches Gitea at the same address as your browser
+    # (localhost, LAN or tailnet), and so do the job containers (config.yaml).
+    network_mode: host
+    env_file: runner.env
+    environment:
+      CONFIG_FILE: /config.yaml
+      GITEA_RUNNER_NAME: ofnn-wishes-runner
+    volumes:
+      - ./config.yaml:/config.yaml:ro
+      - runner_data:/data                           # registration (.runner) survives restarts
+      - /var/run/docker.sock:/var/run/docker.sock   # jobs run as sibling containers
+
+volumes:
+  runner_data:

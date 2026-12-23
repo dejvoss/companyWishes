@@ -1,0 +1,13 @@
+<li class="signature-item{% if signature.is_hidden %} is-hidden{% endif %}" id="signature-{{ signature.pk }}">
+  <div>
+    <p>{{ signature.message }}</p>
+    <p class="small strong">— {{ signature.author_name }}{% if signature.is_hidden %} <span class="badge badge--neutral">ukryty</span>{% endif %}</p>
+  </div>
+  {% if membership.can_edit %}
+  <form method="post" action="{% url 'panel:signature_toggle' signature.pk %}"
+        hx-post="{% url 'panel:signature_toggle' signature.pk %}" hx-target="#signature-{{ signature.pk }}" hx-swap="outerHTML">
+    {% csrf_token %}
+    <button type="submit" class="btn btn--ghost btn--sm">{% if signature.is_hidden %}Pokaż{% else %}Ukryj{% endif %}</button>
+  </form>
+  {% endif %}
+</li>

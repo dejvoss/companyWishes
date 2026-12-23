@@ -1,0 +1,26 @@
+{
+  "template": "birthday-confetti@1",
+  "locale": "pl",
+  "company": {
+    "name": "Demo Firma sp. z o.o.",
+    "logo_url": null,
+    "colors": {
+      "primary": "#1f3a5f",
+      "accent": "#e8a33d"
+    }
+  },
+  "recipient": {
+    "first_name": "Anna",
+    "years": 5,
+    "headline": "Hej </script><script>alert(1)</script>",
+    "message": "Dużo zdrowia, radości i samych dobrych dni.\nDziękujemy, że jesteś z nami!",
+    "sender": "Zespół Demo Firmy"
+  },
+  "signatures": [
+    {
+      "author": "<img src=x onerror=alert(1)>",
+      "text": "</script><script>alert('xss')</script>"
+    }
+  ],
+  "expires_at": "2027-09-23T07:00:00+02:00"
+}

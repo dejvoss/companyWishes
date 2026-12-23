@@ -1,0 +1,30 @@
+{
+  "slug": "thanks-hearts",
+  "version": 1,
+  "occasion": "thanks",
+  "name": "Podziękowanie — serca",
+  "locales": ["pl", "en"],
+  "features": {
+    "envelope": true,
+    "signatures": true,
+    "gift_picker": false,
+    "actions": []
+  },
+  "fields": {
+    "first_name": {
+      "required": true
+    },
+    "years": {
+      "required": false
+    },
+    "message": {
+      "required": true,
+      "max_length": 600
+    }
+  },
+  "brand": {
+    "uses": ["--brand-primary", "--brand-accent", "logo"],
+    "backgrounds": ["#fffdfb"],
+    "min_contrast": "AA"
+  }
+}

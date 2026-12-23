@@ -1,0 +1,16 @@
+.fallback {
+  text-align: center;
+}
+.fallback__emoji {
+  font-size: 3rem;
+  margin: 0;
+}
+.fallback__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  margin: var(--space-2) 0 var(--space-3);
+}
+.fallback__text {
+  color: var(--card-ink-soft);
+  margin: 0;
+}

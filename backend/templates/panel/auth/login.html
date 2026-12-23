@@ -1,0 +1,15 @@
+{% extends "panel/auth/_layout.html" %}
+{% block title %}Logowanie{% endblock %}
+{% block content %}
+<h1>Zaloguj się do panelu</h1>
+<p class="muted">Kartki i prezenty dla Twojego zespołu.</p>
+<form method="post" class="form" novalidate>
+  {% csrf_token %}
+  {% include "panel/components/form_errors.html" %}
+  {% include "panel/components/field.html" with field=form.username %}
+  {% include "panel/components/field.html" with field=form.password %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" class="btn btn--primary btn--block">Zaloguj się</button>
+  <p class="small"><a href="{% url 'panel:password_reset' %}">Nie pamiętasz hasła?</a></p>
+</form>
+{% endblock %}
